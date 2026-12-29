@@ -163,8 +163,7 @@ import { readPsd, writePsdUint8Array } from "ag-psd";
             throw new Error("The PSD does not contain rasterized image data.");
         }
 
-        // Photoshop stores layers top-to-bottom; paint.js stores them bottom-to-top.
-        layers.reverse();
+        // ag-psd lists layers bottom-to-top, the same order paint.js uses.
         return {
             width: psd.width,
             height: psd.height,
@@ -251,7 +250,7 @@ import { readPsd, writePsdUint8Array } from "ag-psd";
                     heightUnit: "Inches"
                 }
             },
-            children: [...document.layers].reverse().map((layer) => ({
+            children: document.layers.map((layer) => ({
                 name: layer.name,
                 hidden: !layer.visible,
                 opacity: layer.opacity / 255,
