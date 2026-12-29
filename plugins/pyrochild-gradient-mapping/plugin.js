@@ -123,6 +123,7 @@ function configure(context) {
                 // Keep a hidden native color input so the swatch button can be full-width.
                 const hiddenPicker = document.createElement("input");
                 hiddenPicker.type = "color";
+                hiddenPicker.tabIndex = -1;
                 hiddenPicker.value = stop.color;
                 hiddenPicker.style.cssText = "position:absolute;opacity:0;pointer-events:none;width:0;height:0";
 
@@ -219,7 +220,7 @@ paintDotJs.registerPlugin({
 
                 const shifted = sampleChannel(r, g, b, a, channel) + offset;
                 const bucket = wrap
-                    ? Math.floor(((shifted % 256) + 256) % 256)
+                    ? Math.min(255, Math.round(((shifted % 256) + 256) % 256))
                     : shifted <= 0
                         ? 0
                         : shifted >= 255
